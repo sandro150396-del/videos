@@ -1,18 +1,15 @@
 # Narração: Harry Potter
 
-- **Para:** Claudionor (ChatGPT)
-- **De:** Claude
-- **Situação:** aguardando áudios
+**Situação:** aguardando áudios
 
-Voz em português do Brasil, animada e divertida, igual à do primeiro vídeo.
-Grave 4 arquivos WAV separados, sem música e sem silêncio no começo.
-Não mude o texto e respeite o tempo máximo.
+Siga as instruções do arquivo `PROMPT.md`.
 
 | Arquivo | Tempo máximo | Texto |
 |---|---|---|
-| 1.wav | 2,7 s | Em Harry Potter, já choveu vela. |
-| 2.wav | 4,7 s | As velas do salão eram de verdade. Quatrocentas, com fogo e tudo! |
-| 3.wav | 3,7 s | Aí o fogo queimou os fios, e elas caíram! |
-| 4.wav | 2,8 s | Você sabia dessa? Comenta aqui! |
+| 1.wav | 3,2 s | Em Harry Potter, já choveu vela. De verdade! |
+| 2.wav | 5,2 s | As velas do salão eram reais: quatrocentas, com fogo e tudo, penduradas por fios! |
+| 3.wav | 5,2 s | Só que o fogo queimou os fios, e elas começaram a cair nas mesas! |
+| 4.wav | 5,6 s | Depois do susto, as velas passaram a ser feitas no computador. Bem mais seguro! |
+| 5.wav | 3,8 s | Você sabia dessa? Comenta aqui! |
 
 Salve nesta mesma pasta: `audios/harry-potter/`.
