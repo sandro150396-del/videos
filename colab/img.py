@@ -4,9 +4,11 @@ from diffusers import Flux2KleinPipeline
 from PIL import Image
 os.makedirs('/content/cenas',exist_ok=True)
 t0=time.time()
+VR=torch.cuda.get_device_properties(0).total_memory/1e9; print(torch.cuda.get_device_name(0),round(VR),'GB',flush=True)
+if VR<20: raise SystemExit('PARADO: placa pequena. Desligue a maquina, nada foi baixado.')
 pipe=Flux2KleinPipeline.from_pretrained('black-forest-labs/FLUX.2-klein-4B',torch_dtype=torch.bfloat16)
 T4=torch.cuda.get_device_properties(0).total_memory<20e9  # placa menor: imagens menores e carga por camadas
-pipe.enable_sequential_cpu_offload() if T4 else pipe.enable_model_cpu_offload()
+pipe.to('cuda') if VR>35 else pipe.enable_model_cpu_offload()
 pipe.vae.enable_tiling()
 print(torch.cuda.get_device_name(0),'modo T4' if T4 else 'modo L4',flush=True)
 STYLE='Stylized 3D animated feature film still, soft detailed fur, expressive eyes, warm cinematic light, vertical composition. '

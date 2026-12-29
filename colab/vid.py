@@ -4,11 +4,13 @@ from diffusers import WanImageToVideoPipeline,AutoencoderKLWan
 from diffusers.utils import export_to_video
 from PIL import Image
 M='Wan-AI/Wan2.2-TI2V-5B-Diffusers'; t0=time.time()
+VR=torch.cuda.get_device_properties(0).total_memory/1e9
+if VR<20: raise SystemExit('PARADO: placa pequena.')
 T4=torch.cuda.get_device_properties(0).total_memory<20e9  # placa menor: FP16, trecho curto
 print(torch.cuda.get_device_name(0),'modo T4' if T4 else 'modo L4',flush=True)
 vae=AutoencoderKLWan.from_pretrained(M,subfolder='vae',torch_dtype=torch.float32)
 pipe=WanImageToVideoPipeline.from_pretrained(M,vae=vae,torch_dtype=torch.float16 if T4 else torch.bfloat16)
-pipe.enable_model_cpu_offload()
+pipe.to('cuda') if VR>35 else pipe.enable_model_cpu_offload()
 pipe.vae.enable_tiling()
 W,H,N,FPS=480,832,(73 if T4 else 97),24
 NEG='blurry, static, deformed, extra legs, extra limbs, missing legs, fused limbs, warped face, text, watermark, flicker, low quality'
