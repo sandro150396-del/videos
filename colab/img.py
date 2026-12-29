@@ -5,11 +5,15 @@ from PIL import Image
 os.makedirs('/content/cenas',exist_ok=True)
 t0=time.time()
 pipe=Flux2KleinPipeline.from_pretrained('black-forest-labs/FLUX.2-klein-4B',torch_dtype=torch.bfloat16)
-pipe.enable_model_cpu_offload()
+T4=torch.cuda.get_device_properties(0).total_memory<20e9  # placa menor: imagens menores e carga por camadas
+pipe.enable_sequential_cpu_offload() if T4 else pipe.enable_model_cpu_offload()
+pipe.vae.enable_tiling()
+print(torch.cuda.get_device_name(0),'modo T4' if T4 else 'modo L4',flush=True)
 STYLE='Stylized 3D animated feature film still, soft detailed fur, expressive eyes, warm cinematic light, vertical composition. '
 DOG='a medium-sized Brazilian caramel mixed-breed dog, short golden-tan fur, slim body, floppy ears, white chest patch, dark nose, wearing a thick black collar with one small round glowing green light'
 MAN='a Brazilian man in his thirties, brown skin, short curly black hair, short beard, mustard yellow t-shirt, blue jeans'
 def gen(prompt,name,seed,refs=None,w=704,h=1280):
+    if T4: w,h=(512,512) if w==h else (480,832)
     kw=dict(image=refs) if refs else {}
     im=pipe(prompt=prompt,height=h,width=w,guidance_scale=1.0,num_inference_steps=4,generator=torch.Generator('cuda').manual_seed(seed),**kw).images[0]
     im.save(f'/content/cenas/{name}.png'); print(name,im.size,round(time.time()-t0),'s',flush=True); return im
